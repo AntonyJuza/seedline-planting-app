@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ed">
+  <title>Seedline — Planting setup</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="rail">
+      <a class="brand" href="#" aria-label="Seedline home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 26V15M16 17C8 17 6 12 7 6c6 0 11 2 11 9M16 20c0-7 4-11 10-12 1 6-1 12-10 14"/><path d="M9 26h14"/></svg></span>
+        <span><strong>seedline</strong><small>PLANTING RIG</small></span>
+      </a>
+      <div class="rail-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-tab="setup" aria-label="Tray setup"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h3"/><circle cx="16" cy="14" r="2"/></svg><span>Tray setup</span></button>
+        <button class="nav-item" data-tab="settings" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.8 1.8 0 1 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.2a1.8 1.8 0 1 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.1.1a1.8 1.8 0 1 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-.9-3H3.8a1.8 1.8 0 1 1 0-3.6H4a1.8 1.8 0 0 0 .9-3l-.1-.1a1.8 1.8 0 1 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 1 1 3.6 0V4a1.8 1.8 0 0 0 3 .9l.1-.1a1.8 1.8 0 1 1 2.5 2.5l.1.1a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 1 1 0 3.6H20a1.8 1.8 0 0 0-.6 1Z"/></svg><span>Settings</span></button>
+      </nav>
+      <div class="rail-bottom">
+        <div class="connection-card"><span class="connection-dot" id="railDot"></span><div><strong id="railConnection">Printer offline</strong><small id="railPort">Connect over USB</small></div></div>
+        <div class="rail-version">LOCAL TOOL <span>·</span> v0.1</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Workspace</span><b>/</b><strong id="crumbCurrent">Tray setup</strong></div>
+        <div class="top-actions"><span class="saved-indicator"><i></i> Saved on this device</span><button class="icon-button" id="helpBtn" aria-label="About this tool"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.3 2.3 0 1 1 3.9 1.7c-1.1 1-1.7 1.2-1.7 2.8M12 17h.01"/></svg></button></div>
+      </header>
+
+      <section class="page" id="setupPage">
+        <div class="page-heading"><div><div class="heading-line"><h1>Tray setup</h1><span class="draft-pill">READY TO CONFIGURE</span></div><p>Set the hole pattern, check the path, then send it to your printer.</p></div><button class="button button-outline" id="connectBtn"><svg viewBox="0 0 24 24"><path d="M8 7 4 12l4 5M16 7l4 5-4 5M14 4l-4 16"/></svg><span>Connect printer</span></button></div>
+
+        <div class="work-grid">
+          <div class="left-column">
+            <section class="panel pattern-panel">
+              <div class="panel-heading"><div><h2>Hole pattern</h2><p>Measurements are in millimeters.</p></div><button class="text-button" id="resetBtn">Reset values</button></div>
+              <div class="field-grid two-col">
+                <label class="field"><span>Columns</span><div class="input-wrap"><input id="cols" type="number" min="1" max="30" step="1"><span class="unit">cols</span></div></label>
+                <label class="field"><span>Rows</span><div class="input-wrap"><input id="rows" type="number" min="1" max="40" step="1"><span class="unit">rows</span></div></label>
+                <label class="field"><span>First hole · X</span><div class="input-wrap"><input id="x0" type="number" step="0.1"><span class="unit">mm</span></div></label>
+                <label class="field"><span>First hole · Y</span><div class="input-wrap"><input id="y0" type="number" step="0.1"><span class="unit">mm</span></div></label>
+                <label class="field"><span>Hole spacing · X</span><div class="input-wrap"><input id="dx" type="number" min="0.1" step="0.1"><span class="unit">mm</span></div></label>
+                <label class="field"><span>Hole spacing · Y</span><div class="input-wrap"><input id="dy" type="number" min="0.1" step="0.1"><span class="unit">mm</span></div></label>
+              </div>
+              <div class="field-grid three-col motion-fields">
+                <label class="field"><span>Travel height</span><div class="input-wrap"><input id="safeZ" type="number" step="0.1"><span class="unit">mm</span></div></label>
+                <label class="field"><span>Drop height</span><div class="input-wrap"><input id="dropZ" type="number" step="0.1"><span class="unit">mm</span></div></label>
+                <label class="field"><span>Move speed</span><div class="input-wrap"><input id="feed" type="number" min="1" step="10"><span class="unit">mm/min</span></div></label>
+              </div>
+              <div class="notice"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Coordinates refer to the <strong>nozzle tip</strong> over the center of the first hole. Confirm travel and drop heights in Settings before connecting.</span></div>
+            </section>
+
+            <section class="panel path-panel">
+              <div class="panel-heading path-heading"><div><h2>Placement path</h2><p>Click a hole to skip or include it in this run.</p></div><div class="path-legend"><span><i class="legend-dot included"></i>Included</span><span><i class="legend-dot skipped"></i>Skipped</span></div></div>
+              <div class="tray-canvas" id="trayCanvas"><div class="tray-ruler ruler-top"><span>NOZZLE PATH PREVIEW</span><span id="dimensionLabel">—</span></div><div class="tray-area" id="trayArea"></div><div class="tray-ruler ruler-bottom"><span>START <b>↘</b> SNAKE PATH</span><span>Click dots to toggle</span></div></div>
+              <div class="path-summary"><div><strong id="holeCount">50</strong><span>holes in pattern</span></div><div><strong id="activeCount">50</strong><span>seeds to place</span></div><button id="selectAllBtn" class="text-button">Select all holes</button></div>
+            </section>
+          </div>
+
+          <aside class="right-column">
+            <section class="run-card"><div class="run-card-top"><div class="run-icon"><svg viewBox="0 0 24 24"><path d="M12 3v10m0 0 4-4m-4 4-4-4M5 15v4h14v-4"/></svg></div><span id="runState" class="state-label"><i></i> NOT CONNECTED</span></div><h2>Ready to plant?</h2><p>Review the pattern first. The printer will move to each included hole and run your configured seed command.</p><div class="run-stats"><div><span>Targets</span><strong id="summaryTargets">50 holes</strong></div><div><span>Movement</span><strong>Serpentine</strong></div><div><span>Seed action</span><strong id="seedActionLabel">Set in Settings</strong></div></div><div class="progress-wrap" id="progressWrap" hidden><div class="progress-copy"><span id="progressText">Preparing…</span><span id="progressPct">0%</span></div><div class="progress-track"><i id="progressBar"></i></div></div><button class="button button-primary run-button" id="runBtn" disabled><svg viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></svg><span>Start seed placement</span></button><button class="button button-stop" id="stopBtn" hidden>Stop after current move</button><small class="run-footnote" id="runFootnote">Connect a printer to enable sending.</small></section>
+            <section class="code-panel"><div class="code-heading"><div><h3>G-code preview</h3><span id="lineCount">0 lines</span></div><div class="code-actions"><button id="copyBtn" title="Copy G-code" aria-label="Copy G-code"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button><button id="downloadBtn" title="Download G-code" aria-label="Download G-code"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg></button></div></div><pre id="gcodePreview"></pre></section>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page settings-page" id="settingsPage" hidden>
+        <div class="page-heading"><div><div class="heading-line"><h1>Settings</h1></div><p>Configure how this app communicates with your modified printer.</p></div><button class="button button-primary" id="saveSettingsBtn">Save settings</button></div>
+        <div class="settings-layout">
+          <div class="settings-main">
+            <section class="panel settings-panel"><div class="panel-heading"><div><h2>Printer connection</h2><p>USB serial settings for the printer controller.</p></div><span class="settings-number">A</span></div><div class="field-grid two-col"><label class="field"><span>Serial speed</span><select id="baud"><option value="250000">250000 baud</option><option value="115200">115200 baud</option><option value="57600">57600 baud</option><option value="38400">38400 baud</option></select></label><label class="field"><span>Line ending</span><select id="lineEnding"><option value="&#10;">LF (\n)</option><option value="&#13;&#10;">CRLF (\r\n)</option><option value="&#13;">CR (\r)</option></select></label><label class="field"><span>Printer acknowledgement</span><input id="ackText" type="text" placeholder="ok"><small>Text sent after each accepted command.</small></label></div><div class="check-row"><input id="homeOnStart" type="checkbox"><label for="homeOnStart"><strong>Home axes before a run</strong><span>Send the configured homing command before placing seeds.</span></label></div><label class="field full-field"><span>Homing command</span><input id="homeCommand" type="text" placeholder="G28"><small>Used only when “Home axes before a run” is enabled.</small></label></section>
+
+            <section class="panel settings-panel"><div class="panel-heading"><div><h2>Movement commands</h2><p>Use standard G-code or your firmware's supported commands.</p></div><span class="settings-number">B</span></div><div class="field-grid two-col"><label class="field"><span>Absolute positioning</span><input id="absoluteCommand" type="text" placeholder="G90"></label><label class="field"><span>Units</span><input id="unitsCommand" type="text" placeholder="G21"></label><label class="field"><span>Move command</span><select id="moveCommand"><option value="G0">G0 · rapid move</option><option value="G1">G1 · controlled move</option></select></label><label class="field"><span>Wait for completion</span><select id="waitCommand"><option value="M400">M400 · wait for moves</option><option value="">No wait command</option></select></label></div><div class="check-row"><input id="includeHomeSafe" type="checkbox"><label for="includeHomeSafe"><strong>Raise to travel height before moving</strong><span>Moves Z to the travel height before each XY move.</span></label></div></section>
+
+            <section class="panel settings-panel"><div class="panel-heading"><div><h2>Seed placement sequence</h2><p>These commands run at each included hole. Use placeholders for position data.</p></div><span class="settings-number">C</span></div><div class="token-row"><span class="token">{x}</span><span class="token">{y}</span><span class="token">{z}</span><span class="token">{safeZ}</span><span class="token">{feed}</span><span class="token">{index}</span><span class="token">{row}</span><span class="token">{col}</span></div><label class="field full-field"><span>At each hole</span><textarea id="dropCommands" rows="4" spellcheck="false" placeholder="G1 Z{z} F300&#10;M400&#10;; Add your one-seed motor command here"></textarea><small>One command per line. Seed motor command is blank until configured. This text is inserted exactly as written.</small></label><label class="field full-field"><span>After each hole <em>optional</em></span><textarea id="afterCommands" rows="2" spellcheck="false" placeholder="G1 Z{safeZ} F{feed}"></textarea></label></section>
+
+            <section class="panel settings-panel"><div class="panel-heading"><div><h2>Limits and safety</h2><p>Prevent a generated grid from exceeding the bed you specify.</p></div><span class="settings-number">D</span></div><div class="field-grid two-col"><label class="field"><span>Maximum X travel</span><div class="input-wrap"><input id="maxX" type="number" min="1" step="1"><span class="unit">mm</span></div></label><label class="field"><span>Maximum Y travel</span><div class="input-wrap"><input id="maxY" type="number" min="1" step="1"><span class="unit">mm</span></div></label></div><div class="check-row danger-check"><input id="confirmBeforeRun" type="checkbox"><label for="confirmBeforeRun"><strong>Ask before sending a run</strong><span>Show a final confirmation with the number of seed placements.</span></label></div></section>
+          </div>
+          <aside class="settings-aside"><div class="settings-tip"><div class="tip-mark"><svg viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 0-4 12.7c.8.5 1.2 1.3 1.3 2.3h5.4c.1-1 .5-1.8 1.3-2.3A7 7 0 0 0 12 3Z"/><path d="M9.5 21h5M10 18h4"/></svg></div><h3>Printer-specific setup</h3><p>We haven't assumed a firmware or seed motor command. Enter the exact command your modified printer uses for one seed.</p><button class="text-button" id="resetSettingsBtn">Restore starter settings</button></div><div class="settings-tip serial-tip"><span class="tip-status"><i></i> BROWSER CONNECTION</span><h3>USB serial access</h3><p>Connect in Chrome or Edge over localhost. The browser will ask you to choose the printer's serial port.</p><button class="button button-outline small-button" id="connectSettingsBtn">Connect printer</button></div></aside>
+        </div>
+      </section>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <footer class="page-footer"><span>Seedline runs locally in your browser. Tray values and settings stay on this device.</span><span>Check clearances before moving the rig.</span></footer>
+    </main>
+  </div>
+  <dialog id="aboutDialog"><div class="dialog-top"><h2>About Seedline</h2><button class="icon-button" id="closeAbout" aria-label="Close">×</button></div><p>Seedline creates a serpentine G-code path for a regular planting sponge grid and can send it to a USB-connected printer using your browser.</p><p>Printer commands are intentionally configurable. Confirm the command sequence and use a dry run with no seeds before the first tray.</p><div class="dialog-actions"><button class="button button-primary" id="aboutDone">Got it</button></div></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
