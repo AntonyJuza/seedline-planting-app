@@ -61,3 +61,21 @@ Use the copy or download controls beside **G-code preview** to copy the generate
 - Seedline generates a regular rectangular grid from the coordinates and spacing you enter. It does not use a camera or automatically locate holes.
 - Seedline cannot determine whether a configured G-code command is safe for your modified machine. Verify the command sequence and clearances with a dry run before planting.
 - There is no server or cloud storage. Tray settings stay in the browser's local storage; exported G-code is saved by your browser.
+
+## Seed controller (ESP32) and rockwool seeder
+Seedline can drive a seed-dispenser head on the printer, together with an ESP32 seed controller. The ESP32 runs `motor_controller.ino` from the rockwool-seeder project. Its serial commands are:
+
+| Command | Action |
+|---|---|
+| `S` | Drop one seed, reply `OK` or `FAIL` |
+| `P ms` | Run the pump |
+| `H` | Read the height switch |
+| `I` | Identify the board by its name |
+| `N name` | Rename the board |
+
+- **Finding the boards.** Click **Add USB device** once for the printer and once for each ESP32. After that, **Find devices** identifies them by asking each one what it is: `M115` for the printer, `I` for an ESP32. When several ESP32 boards are connected, the board name chooses which one to use. A board that is neither can be removed from the search with **Forget others**.
+- **Drop height.** A limit switch beside the nozzle, on ESP32 GPIO23, clicks at drop height. Each run lowers until the switch clicks, so the drop height needs no Z screw.
+- **Each hole.** The run moves to the hole, lowers to drop height, drops one seed (with an automatic retry), shakes the head, waters, and lifts again.
+- **After the tray.** A fast bed shake runs, with acceleration raised only for the shake and the printer's own values restored afterwards. Then the tray moves to the front.
+- **Activity panel.** It shows a live log, and test buttons for **Seed**, **Water**, **Shake** and **Bed**.
+- **Chrome and the printer.** Printers with a CH340 USB chip have no serial number. Chrome forgets them after a replug, so add the printer again with **Add USB device**.
