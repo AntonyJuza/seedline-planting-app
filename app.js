@@ -361,7 +361,7 @@ async function findDevices() {
   busy = true; render();
   try {
     const ports = await navigator.serial.getPorts();
-    if (!ports.length) { log('No USB devices allowed yet: click "Add USB device".'); return; }
+    if (!ports.length) { log('No USB devices allowed yet: click "Add USB device" and pick the CH340 (printer), then again for the seed controller.'); return; }
     log(`Checking ${ports.length} USB device(s)…`);
     const describe = port => {
       const i = port.getInfo(), hex = n => (n ?? 0).toString(16).padStart(4, '0');
@@ -372,6 +372,10 @@ async function findDevices() {
       const pending = identifyPort(port);
       const result = await Promise.race([pending, sleep(12000).then(() => ({kind: 'timeout'}))]);
       if (result.kind === 'timeout') pending.then(r => r.link && r.link.disconnect()); // free the port later
+      if (result.kind === 'unknown' && /lost/i.test(result.said)) {
+        result.kind = 'lost'; // stale handle in Chrome, not a foreign device: do not offer to forget it
+        log(`  ${name}: Chrome lost this device. Close other programs using it, then reload this page (or unplug and plug it in again).`);
+      }
       if (result.kind === 'unknown') log(`  ${name}: did not answer as a printer or seed controller (said: ${result.said})`);
       if (result.kind === 'timeout') log(`  ${name}: no answer within 12 s (unplug and plug it in again)`);
       if (result.error) log(`  ${name}: could not open (${result.error}). Close other programs using it.`);
@@ -397,9 +401,14 @@ async function findDevices() {
     for (const l of [...printers, ...esps]) if (!keep.includes(l)) await l.disconnect();
     if (printer.open) log(`Printer connected: ${printer.label}`);
     if (esp.open) log(`Seed controller connected: ${esp.label}`);
-    if (!printer.open) log('Printer not found.');
+    // The printer's CH340 has no serial number, so Chrome drops its permission after a
+    // replug, a Chrome restart or "Forget": say so instead of just "not found".
+    const hasCh340 = ports.some(p => p.getInfo().usbVendorId === 0x1a86);
+    if (!printer.open) log(hasCh340
+      ? 'Printer not found.'
+      : 'Printer not allowed: click "Add USB device" and pick the CH340 (USB Serial). Chrome forgets it after a replug or restart.');
     if (!esp.open) log('Seed controller not found.');
-    if (!printer.open || !esp.open) log('  Missing one? Click "Add USB device" and pick it.');
+    if ((!printer.open && hasCh340) || !esp.open) log('  Missing one? Click "Add USB device" and pick it.');
   } catch (e) {
     log(`ERROR while finding devices: ${e.message}`);
   } finally { busy = false; updateConnection(); }
