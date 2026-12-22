@@ -14,3 +14,14 @@ dialog{border:1px solid var(--line);border-radius:11px;padding:22px;width:min(44
 @media(max-width:1150px){.work-grid{grid-template-columns:minmax(0,1.35fr) minmax(275px,.85fr)}.page{padding-left:24px;padding-right:24px}.topbar{padding:0 24px}.settings-layout{grid-template-columns:minmax(0,1fr) 230px}.rail{width:210px}.main-area{margin-left:210px}}
 @media(max-width:900px){.rail{width:64px;padding:20px 8px 14px;align-items:center}.brand{margin:0 0 38px}.brand>span:last-child,.rail-label,.nav-item span,.connection-card>div,.rail-version{display:none}.nav-list{width:100%}.nav-item{justify-content:center;padding:12px 0}.connection-card{justify-content:center;padding:11px 0;border:0;background:transparent}.main-area{margin-left:64px}.work-grid{grid-template-columns:1fr}.right-column{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.settings-layout{grid-template-columns:1fr}.settings-aside{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.topbar{height:55px;padding:0 16px}.saved-indicator{font-size:0}.saved-indicator i{width:7px;height:7px}.page{padding:24px 14px 0}.page-heading{align-items:flex-start;gap:12px;flex-direction:column}.page-heading>.button{align-self:stretch}.heading-line h1{font-size:24px}.page-heading p{font-size:12px}.pattern-panel,.path-panel,.settings-panel{padding-left:15px;padding-right:15px}.two-col{gap:12px 9px}.three-col{grid-template-columns:1fr 1fr}.motion-fields .field:last-child{grid-column:span 2}.right-column{grid-template-columns:1fr}.path-heading{align-items:flex-start;flex-direction:column;gap:10px}.path-summary{gap:12px;flex-wrap:wrap}.path-summary>div{gap:4px}.path-summary span{font-size:9px}.path-summary .text-button{margin-left:auto}.settings-aside{grid-template-columns:1fr}.page-footer{padding:20px 14px;flex-direction:column;gap:6px}.toast{left:14px;right:14px;bottom:15px;text-align:center}.tray-area{padding:14px 8px}.tray-ruler{padding:8px;font-size:7px}}
+
+.heading-buttons{display:flex;gap:10px;flex-wrap:wrap}
+.rail-bottom .connection-card+.connection-card{margin-top:8px}
+.connection-card.connected-esp .connection-dot{background:#b9d86c;box-shadow:0 0 0 3px rgba(185,216,108,.13)}
+.log-panel{margin-bottom:14px}
+.log-panel pre{height:180px;color:#d9e4d2;white-space:pre-wrap}
+.mini-action{width:auto!important;padding:0 8px;font:600 10px var(--mono);color:#cfe0b5}
+.mini-action:disabled{opacity:.35;cursor:not-allowed}
+.ask-actions{gap:10px;flex-wrap:wrap}
+input[readonly]{color:var(--muted)}
+.rename-row{display:flex;gap:8px}.rename-row input{flex:1;min-width:0}
